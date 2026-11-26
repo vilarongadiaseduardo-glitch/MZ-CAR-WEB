@@ -1,1 +1,62 @@
-
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MZ Car – Protótipo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="in"><a class="logo" href="#inicio"><b>MZ</b>MZ Car</a><nav id="nv"><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#agendar">Agendar</a><a href="#contato">Contato</a><a class="bt" href="#agendar">Agendar horário</a></nav></div></header>
+<main>
+<section class="v" id="v-inicio" hidden>
+<div class="hero"><div class="in"><div class="hl"><h1>Cuidamos do seu carro como se fosse nosso.</h1><p>Revisão, freios, suspensão, injeção e muito mais. Agende online e escolha o melhor horário para você.</p><div class="row"><a class="bt" href="#agendar">Agendar horário</a><a class="bt ol" href="#servicos">Ver serviços</a></div></div>
+<div class="bx"><h3>Próximos horários livres</h3><p style="color:#5B6470;margin-bottom:16px">Toque em um e continue o agendamento</p><div class="sl" id="hs"></div></div></div></div>
+<div class="pm"><div class="in"><div><b style="font-size:20px">Promoção do mês</b><p>Alinhamento + balanceamento por [R$ 00,00]</p></div><button class="bt wh" data-svc="Suspensão e direção">Aproveitar</button></div></div>
+<div class="sec"><div class="in"><h2>Nossos serviços</h2><p class="mt">Mecânica geral para o seu dia a dia.</p><div class="gd" id="sg"></div></div></div>
+<div class="sec gr"><div class="in"><h2>Como funciona</h2><div class="gd"><div class="cd"><span class="nm">1</span><h3>Escolha o serviço</h3><p class="mt">Selecione o que seu carro precisa.</p></div><div class="cd"><span class="nm">2</span><h3>Marque dia e horário</h3><p class="mt">Veja os horários livres e confirme.</p></div><div class="cd"><span class="nm">3</span><h3>Leve o carro</h3><p class="mt">Acompanhe o andamento pelo WhatsApp.</p></div></div></div></div>
+<div class="sec"><div class="in" style="text-align:center"><h2>Pronto para agendar?</h2><p class="mt" style="margin-bottom:22px">Leva menos de dois minutos.</p><a class="bt" href="#agendar">Agendar horário</a></div></div>
+</section>
+<section class="v" id="v-servicos" hidden><div class="sec"><div class="in"><h1 style="font-size:38px">Serviços e promoções</h1><div class="gd" id="pg"></div><h2 style="margin-top:48px">Todos os serviços</h2><div id="sr"></div></div></div></section>
+<section class="v" id="v-agendar" hidden><div class="sec gr"><div class="in"><h1 style="font-size:38px;margin-bottom:28px">Agende seu horário</h1><div class="row" style="align-items:flex-start;gap:22px"><div class="cd" style="flex:2 1 440px;width:auto"><div id="bk" style="width:100%"></div></div><div class="cd" id="sum" style="flex:1 1 260px"></div></div></div></div></section>
+<section class="v" id="v-contato" hidden><div class="sec"><div class="in"><h1 style="font-size:38px">Fale com a MZ Car</h1><div class="gd"><div class="cd"><h3>Endereço</h3><p class="mt">[SEU ENDEREÇO]</p></div><div class="cd"><h3>Horário</h3><p class="mt">[HORÁRIO DE FUNCIONAMENTO]</p></div><div class="cd"><h3>WhatsApp</h3><p class="mt">[WHATSAPP]</p></div><div class="cd"><h3>E-mail</h3><p class="mt">[SEU E-MAIL]</p></div></div>
+<div class="row" style="margin-top:28px;align-items:flex-start;gap:22px"><div class="mp">[MAPA DA LOJA]</div><div class="fm" style="flex:1 1 400px"><label>Nome<input></label><label>Mensagem<textarea rows="5"></textarea></label><button class="bt" data-a="msg">Enviar mensagem</button><p id="ms" role="status" class="mt"></p></div></div></div></div></section>
+</main>
+<footer><div class="in"><div><a class="logo" href="#inicio" style="margin-bottom:10px"><b>MZ</b>MZ Car</a>Oficina mecânica</div><div><b>Endereço</b><br>[SEU ENDEREÇO]</div><div><b>Horário</b><br>[HORÁRIO DE FUNCIONAMENTO]</div><div><b>WhatsApp</b><br>[WHATSAPP]</div></div></footer>
+<script>
+const SV=[['Revisão preventiva','Checagem completa para rodar com segurança.'],['Freios','Pastilhas, discos e fluido de freio.'],['Suspensão e direção','Amortecedores, buchas e alinhamento.'],['Óleo e filtros','Troca com óleo e filtros de qualidade.'],['Injeção e diagnóstico','Scanner e correção de falhas eletrônicas.'],['Ar-condicionado','Higienização, carga de gás e reparos.']];
+const PR=[['Revisão completa','Revisão preventiva'],['Alinhamento e balanceamento','Suspensão e direção'],['Óleo + filtros','Óleo e filtros']];
+const V=['inicio','servicos','agendar','contato'],$=s=>document.querySelector(s);
+const S={step:1,svc:'',date:'',time:'',name:'',phone:'',car:'',plate:'',done:''};
+const iso=o=>{const x=new Date();x.setDate(x.getDate()+o);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const fd=s=>s?new Date(s+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}):'—';
+const lab=o=>o==0?'Hoje':o==1?'Amanhã':new Date(iso(o)+'T12:00').toLocaleDateString('pt-BR',{weekday:'short',day:'numeric'});
+function route(){let h=location.hash.slice(1);if(!V.includes(h))h='inicio';document.querySelectorAll('.v').forEach(s=>s.hidden=s.id!=='v-'+h);document.querySelectorAll('#nv a:not(.bt)').forEach(a=>a.classList.toggle('on',a.hash==='#'+h));window.scrollTo(0,0)}
+function sum(){$('#sum').innerHTML='<h3>Seu agendamento</h3><p class="mt">Serviço: '+(S.svc||'—')+'</p><p class="mt">Data: '+fd(S.date)+'</p><p class="mt">Horário: '+(S.time||'—')+'</p><p style="margin-top:12px">Você recebe a confirmação por WhatsApp.</p>'}
+function slots(){const el=$('#sl');if(!el)return;el.innerHTML=!S.date?'<p class="mt">Escolha uma data para ver os horários.</p>':['08:00','09:30','11:00','14:00','15:30','17:00'].map((t,i)=>'<button class="ch" data-a="slot" data-t="'+t+'" aria-pressed="'+(S.time===t)+'"'+((+S.date.slice(8)+i)%4==0?' disabled':'')+'>'+t+'</button>').join('')}
+function book(){const el=$('#bk');sum();
+if(S.done){el.innerHTML='<div class="ok"><svg viewBox="0 0 24 24" width="56" height="56" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#16A34A"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Agendamento confirmado</h2><p class="mt">Protocolo '+S.done+'</p><p>'+S.svc+'<br>'+fd(S.date)+' às '+S.time+'<br>'+S.car+' · '+S.plate+'</p><p class="mt">Enviaremos a confirmação para '+S.phone+'.</p><div class="row"><a class="bt" href="#inicio">Voltar ao início</a><button class="bt ol" data-a="new">Novo agendamento</button></div></div>';return}
+let h='<p class="mt">Passo '+S.step+' de 3</p><div class="pg"><i style="width:'+S.step*33.3+'%"></i></div>';
+if(S.step==1)h+='<h2>Qual serviço?</h2><div class="fm" style="margin-top:14px">'+SV.map(s=>'<button class="opt" data-svc="'+s[0]+'" aria-pressed="'+(S.svc===s[0])+'">'+s[0]+'<small>'+s[1]+'</small></button>').join('')+'</div>';
+if(S.step==2)h+='<h2>Dia e horário</h2><div class="fm" style="margin-top:14px"><label>Data<input type="date" data-k="date" min="'+iso(0)+'" value="'+S.date+'"></label><div id="sl" class="sl"></div><p class="er" id="er" role="alert"></p><div class="row"><button class="bt ol" data-a="back">Voltar</button><button class="bt" data-a="next">Continuar</button></div></div>';
+if(S.step==3)h+='<h2>Seus dados</h2><div class="fm" style="margin-top:14px"><label>Nome<input data-k="name" value="'+S.name+'"></label><label>WhatsApp<input type="tel" data-k="phone" placeholder="(11) 90000-0000" value="'+S.phone+'"></label><label>Marca e modelo<input data-k="car" placeholder="Ex.: Honda Civic 2018" value="'+S.car+'"></label><label>Placa<input data-k="plate" placeholder="ABC-1D23" value="'+S.plate+'"></label><p class="er" id="er" role="alert"></p><div class="row"><button class="bt ol" data-a="back">Voltar</button><button class="bt" data-a="ok">Confirmar agendamento</button></div></div>';
+el.innerHTML=h;slots()}
+document.addEventListener('click',e=>{
+const s=e.target.closest('[data-svc]');if(s){S.svc=s.dataset.svc;S.step=2;S.done='';book();location.hash='agendar';return}
+const o=e.target.closest('[data-o]');if(o){S.date=iso(+o.dataset.o);S.time=o.dataset.t;S.step=S.svc?3:1;S.done='';book();location.hash='agendar';return}
+const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,er=$('#er');
+if(a=='slot'){S.time=b.dataset.t;slots();sum()}
+if(a=='back'){S.step--;book()}
+if(a=='next'){if(!S.date||!S.time){er.textContent='Escolha a data e um horário disponível.';return}S.step=3;book()}
+if(a=='ok'){if(!S.name.trim()||S.phone.replace(/\D/g,'').length<10||!S.car.trim()){er.textContent='Preencha nome, WhatsApp com DDD e o veículo.';return}S.done='MZ-'+(1000+Math.floor(Math.random()*9000));book()}
+if(a=='new'){Object.assign(S,{step:1,svc:'',date:'',time:'',done:''});book()}
+if(a=='msg')$('#ms').textContent='Mensagem enviada. Retornamos pelo WhatsApp.'});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;S[k]=e.target.value;if(k=='date'){S.time='';slots()}sum()});
+$('#hs').innerHTML=[[0,'14:00'],[0,'15:30'],[1,'08:00'],[1,'09:30'],[1,'11:00'],[2,'14:00']].map(x=>'<button class="ch" data-o="'+x[0]+'" data-t="'+x[1]+'">'+lab(x[0])+' '+x[1]+'</button>').join('');
+$('#sg').innerHTML=SV.map(s=>'<div class="cd"><h3>'+s[0]+'</h3><p class="mt">'+s[1]+'</p></div>').join('');
+$('#pg').innerHTML=PR.map(p=>'<div class="cd"><span class="tg">Promoção</span><h3>'+p[0]+'</h3><p class="mt">por [R$ 00,00]</p><button class="bt" style="margin-top:10px" data-svc="'+p[1]+'">Agendar</button></div>').join('');
+$('#sr').innerHTML=SV.map(s=>'<div class="rw"><div><h3>'+s[0]+'</h3><p class="mt">'+s[1]+'</p></div><span class="mt">a partir de [R$ 000]</span><button class="bt" data-svc="'+s[0]+'">Agendar</button></div>').join('');
+book();window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
