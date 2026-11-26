@@ -60,7 +60,7 @@ O sistema foi pensado para oferecer uma navegação adequada em computadores, ta
 
 ##  Desenvolvedor
 
-Projeto desenvolvido por **Pietro Vidal**.
+Projeto desenvolvido por **Eduardo Vilaronga Dias**.
 
 ## Licença
 
